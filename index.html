@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Md. Aliul Islam | Senior .NET Engineer & Faculty</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1e293b;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --light: #f8fafc;
+      --dark: #0f172a;
+      --gray: #64748b;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--primary);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: white !important;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(255,255,255,0.1);
+      color: var(--accent) !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+      color: white;
+      padding: 140px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,20 L100,100 L0,80 Z" fill="rgba(255,255,255,0.08)"/></svg>') no-repeat bottom;
+      background-size: cover;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .hero .lead {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 700px;
+    }
+    .profile-img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 10px solid rgba(255,255,255,0.2);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transition: transform 0.5s;
+    }
+    .profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Section */
+    .section-title {
+      font-weight: 700;
+      font-size: 2.3rem;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2.5rem;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Skills */
+    .skill-item {
+      margin-bottom: 1.2rem;
+    }
+    .skill-name {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .skill-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      border-radius: 5px;
+      width: 0;
+      transition: width 1.8s ease;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #cbd5e1;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 2rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+
+    /* Project Card */
+    .project-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s;
+      height: 100%;
+    }
+    .project-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+    }
+    .project-img {
+      height: 220px;
+      background: linear-gradient(45deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 3.5rem;
+    }
+
+    /* GitHub Stats */
+    .github-card {
+      background: var(--dark);
+      color: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .github-card img {
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Contact */
+    .contact-item {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .contact-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    .contact-item i {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 3rem 0 1.5rem;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border-radius: 50%;
+      margin: 0 10px;
+      font-size: 1.3rem;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      background: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.6rem; }
+      .profile-img { width: 180px; height: 180px; }
+      .section-title { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Aliul Islam</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#github">GitHub</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero text-center text-lg-start" data-aos="fade-up">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-4 text-center mb-5 mb-lg-0">
+          <img src="https://i.ibb.co.com/JSbpFkY/Aliul.jpg" alt="Md. Aliul Islam" class="profile-img">
+        </div>
+        <div class="col-lg-8">
+          <h1>Md. Aliul Islam</h1>
+          <p class="lead">Senior Software Engineer &amp; .NET Faculty</p>
+          <p class="mb-4">MCP, MICT, PGD-MWAD, ESAD-CS, MA, BA, LL.B, Pub. Admin</p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="tel:01518317509" class="btn btn-light btn-lg"><i class="fas fa-phone"></i> 01518317509</a>
+            <a href="mailto:aliul1990@gmail.com" class="btn btn-outline-light btn-lg"><i class="fas fa-envelope"></i> Email Me</a>
+            <a href="https://github.com/Aliul1990" target="_blank" class="btn btn-outline-light btn-lg"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.youtube.com/@aliul1990" target="_blank" class="btn btn-outline-light btn-lg"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="Aliul_Islam_CV.pdf" download class="btn btn-warning btn-lg"><i class="fas fa-download"></i> Download CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="row">
+        <div class="col-lg-8">
+          <p class="lead">
+            With <strong>13+ years of teaching</strong> and <strong>9+ years in software development</strong>, I am a passionate educator and skilled .NET developer.
+          </p>
+          <p>
+            Currently serving as <strong>Senior Software Engineer at TeraSoft IT</strong> and <strong>Faculty at US Software Ltd (IsDB-BISEW)</strong>, I deliver industry-focused training and build scalable enterprise applications.
+          </p>
+          <p>
+            Expert in <strong>Blazor, MAUI, ASP.NET Core, React, Angular, Azure</strong>, and committed to bridging academic learning with real-world industry needs.
+          </p>
+          <p>
+            <strong>Typing Speed:</strong> 50 WPM (English), 35 WPM (Bangla) | 
+            <strong>Languages:</strong> Bangla (Excellent), English (Very Good), Arabic & Hindi (Average)
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="card border-0 shadow h-100">
+            <div class="card-body p-4">
+              <h5 class="card-title"><i class="fas fa-user-graduate text-primary"></i> Personal Info</h5>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2"><strong>Father:</strong> Md. Abdus Samad</li>
+                <li class="mb-2"><strong>Mother:</strong> Alema Begum</li>
+                <li class="mb-2"><strong>DOB:</strong> March 1, 1990</li>
+                <li class="mb-2"><strong>Nationality:</strong> Bangladeshi</li>
+                <li class="mb-2"><strong>Location:</strong> Dhaka, Bangladesh</li>
+                <li class="mb-2"><strong>Blood Group:</strong> B+ (ve)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <h5 class="mb-4">Development & Frameworks</h5>
+          <div class="skill-item"><div class="skill-name">ASP.NET Core / MVC</div><div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">C# .NET</div><div class="skill-bar"><div class="skill-progress" data-width="93%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Blazor & MAUI</div><div class="skill-bar"><div class="skill-progress" data-width="87%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">React / Angular</div><div class="skill-bar"><div class="skill-progress" data-width="88%"></div></div></div>
+        </div>
+        <div class="col-lg-6">
+          <h5 class="mb-4">Databases & Tools</h5>
+          <div class="skill-item"><div class="skill-name">MS SQL Server 2019</div><div class="skill-bar"><div class="skill-progress" data-width="92%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Web APIs & Azure</div><div class="skill-bar"><div class="skill-progress" data-width="86%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Git & CI/CD</div><div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Python & Power BI</div><div class="skill-bar"><div class="skill-progress" data-width="82%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h5>Faculty, C# .NET</h5>
+          <p class="text-muted"><strong>US Software Ltd (IsDB-BISEW)</strong> <span class="badge bg-primary">Current</span></p>
+          <p class="text-muted">July 2021 – Present</p>
+          <p>Training scholarship students in .NET, curriculum design, exam preparation, and job-oriented mentoring.</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Senior Software Engineer</h5>
+          <p class="text-muted"><strong>TeraSoft IT</strong> <span class="badge bg-success">Current</span></p>
+          <p class="text-muted">November 2019 – Present</p>
+          <p>Enterprise web apps, REST APIs, microservices, code reviews, and team mentoring.</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Instructor (Part-Time)</h5>
+          <p class="text-muted"><strong>BASIS Institute of Technology & Management</strong></p>
+          <p class="text-muted">Oct 2022 – Mar 2025</p>
+          <p>Computer Fundamentals, Advanced Excel</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Head of Corporate Training</h5>
+          <p class="text-muted"><strong>Bangladesh IT Institute</strong></p>
+          <p class="text-muted">Oct 2024 – Mar 2025</p>
+          <p>Corporate training & mentoring</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Instructor</h5>
+          <p class="text-muted"><strong>New Horizon CLC</strong></p>
+          <p class="text-muted">Aug 2023 – Jun 2024</p>
+          <p>C, C++, Python, Advanced Excel</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Instructor</h5>
+          <p class="text-muted"><strong>ICT Division</strong></p>
+          <p class="text-muted">Oct 2023 – Feb 2024</p>
+          <p>Python Programming</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Software Developer</h5>
+          <p class="text-muted"><strong>Creatrix Soft Tech Ltd</strong></p>
+          <p class="text-muted">Nov 2019 – Nov 2020</p>
+          <p>ASP.NET MVC Development</p>
+        </div>
+        <div class="timeline-item">
+          <h5>Software Engineer</h5>
+          <p class="text-muted"><strong>Orderdao.com</strong></p>
+          <p class="text-muted">Sep 2018 – Nov 2020</p>
+          <p>ASP.NET MVC, Web API</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="row g-4" id="projects-container"></div>
+    </div>
+  </section>
+
+  <!-- GitHub Stats -->
+  <section id="github" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">GitHub Activity</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="github-card">
+            <img src="https://github-readme-stats.vercel.app/api?username=Aliul1990&show_icons=true&theme=dark&hide_border=true&count_private=true&include_all_commits=true" alt="GitHub Stats" class="img-fluid">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="github-card">
+            <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Aliul1990&layout=compact&theme=dark&hide_border=true" alt="Top Languages" class="img-fluid">
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="https://github.com/Aliul1990" target="_blank" class="btn btn-outline-primary btn-lg">
+          <i class="fab fa-github"></i> View Full Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Academic Qualifications</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead class="table-light">
+            <tr><th>Degree</th><th>Institute</th><th>Result</th><th>Year</th><th>Achievement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PGD-MWAD</td><td>Washington University of Science & Tech</td><td>CGPA: 3.84/4</td><td>2022</td><td>2nd Position, A</td></tr>
+            <tr><td>ESAD-CS</td><td>IsDB-BISEW Scholarship</td><td>79% Marks</td><td>2018</td><td>2nd Position</td></tr>
+            <tr><td>Master’s in ICT</td><td>University of Dhaka</td><td>CGPA: 4.0/4</td><td>2014</td><td>1st Position, A+</td></tr>
+            <tr><td>Master of Arts (MA)</td><td>University of Dhaka</td><td>CGPA: 2.91/4</td><td>2014</td><td>B-</td></tr>
+            <tr><td>Bachelor of Law (LLB)</td><td>Bangladesh Open University</td><td>CGPA: 2.64/4</td><td>2018</td><td>C+</td></tr>
+            <tr><td>Bachelor of Arts (BA)</td><td>National University</td><td>CGPA: 3.01/4</td><td>2013</td><td>B</td></tr>
+            <tr><td>Pub. Admin-1</td><td>National University</td><td>79% Marks</td><td>2011</td><td>2nd Position</td></tr>
+            <tr><td>Database Programming</td><td>Bangladesh Technical Education Board</td><td>Passed</td><td>2014</td><td>1st Position, A+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Certifications & Training</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <h5>Certifications</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Programming in HTML5 with JS and CSS3 (70-480) - Microsoft</li>
+            <li class="list-group-item">Soft Skills (NASSCOM IT-ITES)</li>
+            <li class="list-group-item">NSDA Level-3: Computer Operation & IT Support</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <h5>Professional Training</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Web Development - Geeta University, India (3 Months)</li>
+            <li class="list-group-item">ESAD-CS .NET - IsDB-BISEW (1.5 Years)</li>
+            <li class="list-group-item">C# .NET Training - BITM (3 Months)</li>
+            <li class="list-group-item">Training for Trainers (ToT) - US Software Ltd (40 Hours)</li>
+            <li class="list-group-item">Web Design - LICT Project (4 Months)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="row g-4">
+        <div class="col-md-3"><div class="contact-item"><i class="fas fa-phone"></i><h6>Phone</h6><p>+880 1518 317 509</p></div></div>
+        <div class="col-md-3"><div class="contact-item"><i class="fas fa-envelope"></i><h6>Email</h6><p>aliul1990@gmail.com</p></div></div>
+        <div class="col-md-3"><div class="contact-item"><i class="fas fa-map-marker-alt"></i><h6>Location</h6><p>Dhaka, Bangladesh</p></div></div>
+        <div class="col-md-3"><div class="contact-item"><i class="fas fa-globe"></i><h6>Website</h6><p><a href="http://www.TeraSoftIT.com" target="_blank">TeraSoftIT.com</a></p></div></div>
+      </div>
+      <div class="text-center mt-5">
+        <div class="social-links">
+          <a href="https://github.com/Aliul1990" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="mailto:aliul1990@gmail.com"><i class="fas fa-envelope"></i></a>
+          <a href="tel:01518317509"><i class="fas fa-phone"></i></a>
+          <a href="https://www.youtube.com/@aliul1990" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <p class="mb-2">&copy; 2025 Md. Aliul Islam. All rights reserved.</p>
+      <p class="small text-muted">Senior Software Engineer &amp; .NET Faculty | 13+ Years Experience</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Active nav
+    window.addEventListener('scroll', () => {
+      let current = '';
+      document.querySelectorAll('section').forEach(section => {
+        if (window.scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').slice(1) === current) link.classList.add('active');
+      });
+    });
+
+    // Animate skills
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    observer.observe(document.getElementById('skills'));
+
+    // Load Projects
+    const projects = [
+      { title: "University Management System", desc: "Student info, fee payment, teacher data management", tech: ["C#", "SQL Server 2019", "VS 2022"], icon: "fa-university", link: "https://github.com/Aliul1990" },
+      { title: "E-Commerce Sunglass Store", desc: "Online buying, selling, payments, delivery", tech: ["ASP.NET MVC", "AngularJS", "SQL Server"], icon: "fa-shopping-cart", link: "https://github.com/Aliul1990/Online-Sunglass-Bazar" },
+      { title: "Stock Management System", desc: "Stock products management with reporting", tech: ["C#", "SQL Server", "RDLC"], icon: "fa-boxes", link: "https://github.com/Aliul1990" },
+      { title: "Digital Clock", desc: "Interactive JavaScript clock", tech: ["JavaScript", "HTML5", "CSS3"], icon: "fa-clock", link: "https://github.com/Aliul1990/Digital-Clock" },
+      { title: "E-Commerce Website", desc: "Full online shopping platform", tech: ["WordPress", "PHP"], icon: "fa-store", link: "https://unmuktostore.com" },
+      { title: "Personal Website", desc: "Career & blogging platform", tech: ["WordPress"], icon: "fa-user", link: "https://aliulislamlictproject.wordpress.com" }
+    ];
+
+    const container = document.getElementById('projects-container');
+    projects.forEach((p, i) => {
+      container.innerHTML += `
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${i * 100}">
+          <div class="card project-card h-100">
+            <div class="project-img"><i class="fas ${p.icon}"></i></div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${p.title}</h5>
+              <p class="card-text flex-grow-1">${p.desc}</p>
+              <div class="mb-3">
+                ${p.tech.map(t => `<span class="badge bg-primary me-1">${t}</span>`).join('')}
+              </div>
+              <a href="${p.link}" target="_blank" class="btn btn-outline-primary mt-auto">
+                ${p.link.includes('github') ? 'View Code' : 'Live Demo'}
+              </a>
+            </div>
+          </div>
+        </div>`;
+    });
+  </script>
+</body>
+</html>
